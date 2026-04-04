@@ -8,6 +8,9 @@
     'website': 'https://kindi.sa',
     'license': 'LGPL-3',
     'depends': ['product', 'website_sale'],
+    'external_dependencies': {
+        'python': ['qrcode'],
+    },
     'data': [
         'views/product_template_views.xml',
         'views/product_qr_templates.xml',

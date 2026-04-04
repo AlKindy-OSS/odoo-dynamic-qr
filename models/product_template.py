@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 import io
 import base64
+import logging
 import re
 import qrcode
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
+
+_logger = logging.getLogger(__name__)
 
 
 class ProductTemplate(models.Model):
@@ -14,6 +17,7 @@ class ProductTemplate(models.Model):
         string='Custom URL Slug',
         help='Enter custom URL ending',
         copy=False,
+        size=100,
     )
     full_custom_url = fields.Char(
         string='Full Custom URL',
@@ -28,7 +32,7 @@ class ProductTemplate(models.Model):
     product_qr_code = fields.Binary(
         string='Product QR Code',
         compute='_compute_product_qr_code',
-        store=False,
+        store=True,
     )
     qr_code_url = fields.Char(
         string='QR Code URL',
@@ -36,82 +40,106 @@ class ProductTemplate(models.Model):
         store=False,
     )
 
+    def _get_base_url(self):
+        return self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+
+    @staticmethod
+    def _normalize_slug(slug):
+        if slug:
+            return slug.strip().replace(' ', '-')
+        return slug
+
     @api.onchange('custom_url_slug')
     def _onchange_custom_url_slug(self):
         if self.custom_url_slug:
-            self.custom_url_slug = self.custom_url_slug.replace(' ', '-')
+            self.custom_url_slug = self._normalize_slug(self.custom_url_slug)
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get('custom_url_slug'):
-                vals['custom_url_slug'] = vals['custom_url_slug'].replace(' ', '-')
+                vals['custom_url_slug'] = self._normalize_slug(vals['custom_url_slug'])
         return super().create(vals_list)
 
     def write(self, vals):
         if vals.get('custom_url_slug'):
-            vals['custom_url_slug'] = vals['custom_url_slug'].replace(' ', '-')
+            vals['custom_url_slug'] = self._normalize_slug(vals['custom_url_slug'])
         return super().write(vals)
 
     @api.depends('custom_url_slug')
     def _compute_full_custom_url(self):
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+        base_url = self._get_base_url()
         for record in self:
             if record.custom_url_slug:
                 record.full_custom_url = f"{base_url}/p/{record.custom_url_slug}"
             else:
                 record.full_custom_url = False
 
+    @api.depends('custom_url_slug')
     def _compute_default_product_url(self):
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+        base_url = self._get_base_url()
         for record in self:
             if record.id:
                 record.default_product_url = f"{base_url}/shop/product/{record.id}"
             else:
                 record.default_product_url = False
 
+    @api.depends('custom_url_slug')
     def _compute_qr_code_url(self):
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+        base_url = self._get_base_url()
         for record in self:
             if record.id:
                 record.qr_code_url = f"{base_url}/qr/{record.id}"
             else:
                 record.qr_code_url = False
 
+    @api.depends('custom_url_slug')
     def _compute_product_qr_code(self):
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+        base_url = self._get_base_url()
         for record in self:
             if record.id:
-                qr_url = f"{base_url}/qr/{record.id}"
-                qr = qrcode.QRCode(
-                    version=1,
-                    error_correction=qrcode.constants.ERROR_CORRECT_L,
-                    box_size=10,
-                    border=4,
-                )
-                qr.add_data(qr_url)
-                qr.make(fit=True)
-                img = qr.make_image(fill_color="black", back_color="white")
-                buffer = io.BytesIO()
-                img.save(buffer, format='PNG')
-                record.product_qr_code = base64.b64encode(buffer.getvalue())
+                try:
+                    qr_url = f"{base_url}/qr/{record.id}"
+                    qr = qrcode.QRCode(
+                        version=1,
+                        error_correction=qrcode.constants.ERROR_CORRECT_M,
+                        box_size=10,
+                        border=4,
+                    )
+                    qr.add_data(qr_url)
+                    qr.make(fit=True)
+                    img = qr.make_image(fill_color="black", back_color="white")
+                    buffer = io.BytesIO()
+                    img.save(buffer, format='PNG')
+                    record.product_qr_code = base64.b64encode(buffer.getvalue())
+                except Exception:
+                    _logger.warning("Failed to generate QR code for product %s", record.id, exc_info=True)
+                    record.product_qr_code = False
             else:
                 record.product_qr_code = False
 
     @api.constrains('custom_url_slug')
     def _check_custom_url_slug(self):
         pattern = r'^[a-zA-Z0-9_-]+$'
+        slugs_to_check = {}
         for record in self:
             if record.custom_url_slug:
                 if not re.match(pattern, record.custom_url_slug):
                     raise ValidationError(
                         'الرابط المخصص يجب أن يحتوي فقط على حروف إنجليزية، أرقام، شرطات (-) أو شرطات سفلية (_)'
                     )
-                existing = self.search([
-                    ('custom_url_slug', '=', record.custom_url_slug),
-                    ('id', '!=', record.id)
-                ])
-                if existing:
+                if record.custom_url_slug in slugs_to_check:
                     raise ValidationError(
-                        f'الرابط المخصص "{record.custom_url_slug}" مستخدم بالفعل في منتج آخر'
+                        f'الرابط المخصص "{record.custom_url_slug}" مكرر في نفس الدفعة'
                     )
+                slugs_to_check[record.custom_url_slug] = record.id
+
+        if slugs_to_check:
+            existing = self.search([
+                ('custom_url_slug', 'in', list(slugs_to_check.keys())),
+                ('id', 'not in', self.ids),
+            ])
+            for rec in existing:
+                raise ValidationError(
+                    f'الرابط المخصص "{rec.custom_url_slug}" مستخدم بالفعل في منتج آخر'
+                )

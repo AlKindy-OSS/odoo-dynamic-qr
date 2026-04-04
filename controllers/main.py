@@ -10,7 +10,7 @@ class DynamicQRController(http.Controller):
         if not product.exists():
             return request.not_found()
         if product.custom_url_slug:
-            return request.redirect(f'/{product.custom_url_slug}', code=302)
+            return request.redirect(f'/p/{product.custom_url_slug}', code=302)
         return request.redirect(f'/shop/product/{product_id}', code=302)
 
     @http.route('/p/<string:custom_slug>', type='http', auth='public', website=True)

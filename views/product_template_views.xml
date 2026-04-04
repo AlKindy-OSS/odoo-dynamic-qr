@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_qr_form" model="ir.ui.view">
+        <field name="name">product.template.qr.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="priority">999</field>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="رابط مخصص" name="qr_code">
+                    <group>
+                        <group string="الروابط">
+                            <field name="custom_url_slug" string="الرابط المخصص" placeholder="my-custom-url"/>
+                            <field name="full_custom_url" string="الرابط المخصص الكامل" readonly="1" widget="CopyClipboardChar"/>
+                            <field name="default_product_url" string="الرابط الافتراضي" readonly="1" widget="CopyClipboardChar"/>
+                            <field name="qr_code_url" string="رابط QR" readonly="1" widget="CopyClipboardChar"/>
+                        </group>
+                        <group string="رمز الإستجابة السريع QR">
+                            <field name="product_qr_code" widget="image" nolabel="1" class="oe_avatar" readonly="1"/>
+                            <p class="text-muted">
+                                <i class="fa fa-info-circle"/> 
+                                رمز QR ثابت ومرتبط بمعرف المنتج (لا يتغير أبداً)
+                            </p>
+                        </group>
+                    </group>
+                    <group>
+                        <div class="alert alert-info" role="alert">
+                            <h4 class="alert-heading">
+                                <i class="fa fa-info-circle"/> كيف يعمل؟
+                            </h4>
+                            <p>
+                                <strong>1.</strong> رمز QR يشير دائماً لـ: <code>/qr/{معرف_المنتج}</code>
+                                <br/>
+                                <strong>2.</strong> عند مسح الرمز:
+                                <br/>
+                                • إذا وُجد رابط مخصص → التوجيه إليه
+                                <br/>
+                                • إذا لم يوجد → التوجيه للرابط الافتراضي
+                                <br/>
+                                <strong>3.</strong> يمكنك تغيير الرابط المخصص في أي وقت بدون تغيير رمز QR
+                            </p>
+                        </div>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

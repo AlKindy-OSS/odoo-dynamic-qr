@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="product_qr_print" name="Product QR Code Print">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="product">
+                <div class="page" style="text-align: center; padding: 50px;">
+                    <h2 t-field="product.name"/>
+                    <div style="margin: 30px 0;">
+                        <img t-att-src="'data:image/png;base64,' + product.product_qr_code.decode('utf-8')" 
+                             style="max-width: 300px;"/>
+                    </div>
+                    <p style="font-size: 14px; color: #666;">
+                        امسح رمز QR لزيارة صفحة المنتج
+                    </p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

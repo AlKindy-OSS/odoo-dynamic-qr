@@ -1,0 +1,135 @@
+# Arabic translation for Dynamic QR module
+# Copyright (C) 2024 Kindi
+# This file is distributed under the same license as the Dynamic QR module.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: Kindi <info@kindi.sa>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: dynamic_qr
+#: model:ir.model.fields,field_description:dynamic_qr.field_product_template__custom_url_slug
+msgid "Custom URL Slug"
+msgstr "الرابط المخصص"
+
+#. module: dynamic_qr
+#: model:ir.model.fields,help:dynamic_qr.field_product_template__custom_url_slug
+msgid "Enter custom URL ending for this product"
+msgstr "أدخل نهاية الرابط المخصص لهذا المنتج"
+
+#. module: dynamic_qr
+#: model:ir.model.fields,field_description:dynamic_qr.field_product_template__full_custom_url
+msgid "Full Custom URL"
+msgstr "الرابط المخصص الكامل"
+
+#. module: dynamic_qr
+#: model:ir.model.fields,field_description:dynamic_qr.field_product_template__default_product_url
+msgid "Default Product URL"
+msgstr "الرابط الافتراضي للمنتج"
+
+#. module: dynamic_qr
+#: model:ir.model.fields,field_description:dynamic_qr.field_product_template__product_qr_code
+msgid "Product QR Code"
+msgstr "رمز QR للمنتج"
+
+#. module: dynamic_qr
+#: model:ir.model.fields,field_description:dynamic_qr.field_product_template__qr_code_url
+msgid "QR Code URL"
+msgstr "رابط رمز QR"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "Custom Link"
+msgstr "رابط مخصص"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "Links"
+msgstr "الروابط"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "Custom URL"
+msgstr "الرابط المخصص"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "Default URL"
+msgstr "الرابط الافتراضي"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "QR Link"
+msgstr "رابط QR"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "QR Code"
+msgstr "رمز الاستجابة السريع QR"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "QR code is permanent and linked to the product ID (never changes)"
+msgstr "رمز QR ثابت ومرتبط بمعرّف المنتج (لا يتغير أبداً)"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "How does it work?"
+msgstr "كيف يعمل؟"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "QR code always points to:"
+msgstr "رمز QR يشير دائماً لـ:"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "When the code is scanned:"
+msgstr "عند مسح الرمز:"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "If a custom URL exists → redirect to it"
+msgstr "إذا وُجد رابط مخصص ← التوجيه إليه"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "If not → redirect to the default product URL"
+msgstr "إذا لم يوجد ← التوجيه للرابط الافتراضي"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "You can change the custom URL at any time without changing the QR code"
+msgstr "يمكنك تغيير الرابط المخصص في أي وقت بدون تغيير رمز QR"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_qr_print
+msgid "Scan QR code to visit the product page"
+msgstr "امسح رمز QR لزيارة صفحة المنتج"
+
+#. module: dynamic_qr
+#: code:addons/dynamic_qr/models/product_template.py:0
+#, python-format
+msgid "Custom URL slug must contain only English letters, numbers, hyphens (-) or underscores (_)"
+msgstr "الرابط المخصص يجب أن يحتوي فقط على حروف إنجليزية، أرقام، شرطات (-) أو شرطات سفلية (_)"
+
+#. module: dynamic_qr
+#: code:addons/dynamic_qr/models/product_template.py:0
+#, python-format
+msgid "Custom URL slug \"%(slug)s\" is duplicated in the same batch"
+msgstr "الرابط المخصص \"%(slug)s\" مكرر في نفس الدفعة"
+
+#. module: dynamic_qr
+#: code:addons/dynamic_qr/models/product_template.py:0
+#, python-format
+msgid "Custom URL slug \"%(slug)s\" is already used by another product"
+msgstr "الرابط المخصص \"%(slug)s\" مستخدم بالفعل في منتج آخر"

@@ -7,37 +7,37 @@
         <field name="priority">999</field>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
-                <page string="رابط مخصص" name="qr_code">
+                <page string="Custom Link" name="qr_code">
                     <group>
-                        <group string="الروابط">
-                            <field name="custom_url_slug" string="الرابط المخصص" placeholder="my-custom-url"/>
-                            <field name="full_custom_url" string="الرابط المخصص الكامل" readonly="1" widget="CopyClipboardChar"/>
-                            <field name="default_product_url" string="الرابط الافتراضي" readonly="1" widget="CopyClipboardChar"/>
-                            <field name="qr_code_url" string="رابط QR" readonly="1" widget="CopyClipboardChar"/>
+                        <group string="Links">
+                            <field name="custom_url_slug" string="Custom URL" placeholder="my-custom-url"/>
+                            <field name="full_custom_url" string="Full Custom URL" readonly="1" widget="CopyClipboardChar"/>
+                            <field name="default_product_url" string="Default URL" readonly="1" widget="CopyClipboardChar"/>
+                            <field name="qr_code_url" string="QR Link" readonly="1" widget="CopyClipboardChar"/>
                         </group>
-                        <group string="رمز الإستجابة السريع QR">
+                        <group string="QR Code">
                             <field name="product_qr_code" widget="image" nolabel="1" class="oe_avatar" readonly="1"/>
                             <p class="text-muted">
-                                <i class="fa fa-info-circle"/> 
-                                رمز QR ثابت ومرتبط بمعرف المنتج (لا يتغير أبداً)
+                                <i class="fa fa-info-circle"/>
+                                QR code is permanent and linked to the product ID (never changes)
                             </p>
                         </group>
                     </group>
                     <group>
                         <div class="alert alert-info" role="alert">
                             <h4 class="alert-heading">
-                                <i class="fa fa-info-circle"/> كيف يعمل؟
+                                <i class="fa fa-info-circle"/> How does it work?
                             </h4>
                             <p>
-                                <strong>1.</strong> رمز QR يشير دائماً لـ: <code>/qr/{معرف_المنتج}</code>
+                                <strong>1.</strong> QR code always points to: <code>/qr/{product_id}</code>
                                 <br/>
-                                <strong>2.</strong> عند مسح الرمز:
+                                <strong>2.</strong> When the code is scanned:
                                 <br/>
-                                • إذا وُجد رابط مخصص → التوجيه إليه
+                                • If a custom URL exists → redirect to it
                                 <br/>
-                                • إذا لم يوجد → التوجيه للرابط الافتراضي
+                                • If not → redirect to the default product URL
                                 <br/>
-                                <strong>3.</strong> يمكنك تغيير الرابط المخصص في أي وقت بدون تغيير رمز QR
+                                <strong>3.</strong> You can change the custom URL at any time without changing the QR code
                             </p>
                         </div>
                     </group>

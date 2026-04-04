@@ -4,7 +4,7 @@ import base64
 import logging
 import re
 import qrcode
-from odoo import models, fields, api
+from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
 _logger = logging.getLogger(__name__)
@@ -15,7 +15,7 @@ class ProductTemplate(models.Model):
 
     custom_url_slug = fields.Char(
         string='Custom URL Slug',
-        help='Enter custom URL ending',
+        help='Enter custom URL ending for this product',
         copy=False,
         size=100,
     )
@@ -126,11 +126,12 @@ class ProductTemplate(models.Model):
             if record.custom_url_slug:
                 if not re.match(pattern, record.custom_url_slug):
                     raise ValidationError(
-                        'الرابط المخصص يجب أن يحتوي فقط على حروف إنجليزية، أرقام، شرطات (-) أو شرطات سفلية (_)'
+                        _('Custom URL slug must contain only English letters, numbers, hyphens (-) or underscores (_)')
                     )
                 if record.custom_url_slug in slugs_to_check:
                     raise ValidationError(
-                        f'الرابط المخصص "{record.custom_url_slug}" مكرر في نفس الدفعة'
+                        _('Custom URL slug "%(slug)s" is duplicated in the same batch',
+                          slug=record.custom_url_slug)
                     )
                 slugs_to_check[record.custom_url_slug] = record.id
 
@@ -141,5 +142,6 @@ class ProductTemplate(models.Model):
             ])
             for rec in existing:
                 raise ValidationError(
-                    f'الرابط المخصص "{rec.custom_url_slug}" مستخدم بالفعل في منتج آخر'
+                    _('Custom URL slug "%(slug)s" is already used by another product',
+                      slug=rec.custom_url_slug)
                 )

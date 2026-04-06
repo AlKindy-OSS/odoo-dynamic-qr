@@ -28,6 +28,7 @@ msgstr "أدخل نهاية الرابط المخصص لهذا المنتج"
 
 #. module: dynamic_qr
 #: model:ir.model.fields,field_description:dynamic_qr.field_product_template__full_custom_url
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
 msgid "Full Custom URL"
 msgstr "الرابط المخصص الكامل"
 
@@ -78,8 +79,13 @@ msgstr "رمز الاستجابة السريع QR"
 
 #. module: dynamic_qr
 #: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
-msgid "QR code is permanent and linked to the product ID (never changes)"
-msgstr "رمز QR ثابت ومرتبط بمعرّف المنتج (لا يتغير أبداً)"
+msgid "QR code is permanent and linked to the product ID"
+msgstr "رمز QR ثابت ومرتبط بمعرّف المنتج"
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "(never changes)"
+msgstr "(لا يتغير أبداً)"
 
 #. module: dynamic_qr
 #: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
@@ -89,7 +95,7 @@ msgstr "كيف يعمل؟"
 #. module: dynamic_qr
 #: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
 msgid "QR code always points to:"
-msgstr "رمز QR يشير دائماً لـ:"
+msgstr "رمز QR يشير دائماً إلى:"
 
 #. module: dynamic_qr
 #: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
@@ -99,12 +105,12 @@ msgstr "عند مسح الرمز:"
 #. module: dynamic_qr
 #: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
 msgid "If a custom URL exists → redirect to it"
-msgstr "إذا وُجد رابط مخصص ← التوجيه إليه"
+msgstr "إذا وُجد رابط مخصص ← يتم التوجيه إليه"
 
 #. module: dynamic_qr
 #: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
 msgid "If not → redirect to the default product URL"
-msgstr "إذا لم يوجد ← التوجيه للرابط الافتراضي"
+msgstr "إذا لم يوجد ← يتم التوجيه للرابط الافتراضي"
 
 #. module: dynamic_qr
 #: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form

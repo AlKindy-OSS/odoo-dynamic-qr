@@ -26,6 +26,7 @@ msgstr ""
 
 #. module: dynamic_qr
 #: model:ir.model.fields,field_description:dynamic_qr.field_product_template__full_custom_url
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
 msgid "Full Custom URL"
 msgstr ""
 
@@ -76,7 +77,12 @@ msgstr ""
 
 #. module: dynamic_qr
 #: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
-msgid "QR code is permanent and linked to the product ID (never changes)"
+msgid "QR code is permanent and linked to the product ID"
+msgstr ""
+
+#. module: dynamic_qr
+#: model_terms:ir.ui.view,arch_db:dynamic_qr.product_template_qr_form
+msgid "(never changes)"
 msgstr ""
 
 #. module: dynamic_qr

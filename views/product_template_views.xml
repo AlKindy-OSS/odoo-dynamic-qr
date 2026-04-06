@@ -17,28 +17,35 @@
                         </group>
                         <group string="QR Code">
                             <field name="product_qr_code" widget="image" nolabel="1" class="oe_avatar" readonly="1"/>
-                            <p class="text-muted">
+                            <div class="text-muted">
                                 <i class="fa fa-info-circle"/>
-                                QR code is permanent and linked to the product ID (never changes)
-                            </p>
+                                <span>QR code is permanent and linked to the product ID</span>
+                                <br/>
+                                <span class="text-muted">(never changes)</span>
+                            </div>
                         </group>
                     </group>
                     <group>
                         <div class="alert alert-info" role="alert">
                             <h4 class="alert-heading">
-                                <i class="fa fa-info-circle"/> How does it work?
+                                <i class="fa fa-info-circle"/>
+                                <span>How does it work?</span>
                             </h4>
-                            <p>
-                                <strong>1.</strong> QR code always points to: <code>/qr/{product_id}</code>
-                                <br/>
-                                <strong>2.</strong> When the code is scanned:
-                                <br/>
-                                • If a custom URL exists → redirect to it
-                                <br/>
-                                • If not → redirect to the default product URL
-                                <br/>
-                                <strong>3.</strong> You can change the custom URL at any time without changing the QR code
-                            </p>
+                            <ol class="mb-0">
+                                <li>
+                                    <span>QR code always points to:</span> <code>/qr/{product_id}</code>
+                                </li>
+                                <li>
+                                    <span>When the code is scanned:</span>
+                                    <ul>
+                                        <li><span>If a custom URL exists → redirect to it</span></li>
+                                        <li><span>If not → redirect to the default product URL</span></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <span>You can change the custom URL at any time without changing the QR code</span>
+                                </li>
+                            </ol>
                         </div>
                     </group>
                 </page>

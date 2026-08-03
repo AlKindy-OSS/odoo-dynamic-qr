@@ -5,8 +5,8 @@
     'category': 'Website/Website',
     'summary': 'Dynamic QR codes for products — scan once, redirect anywhere | رموز QR ديناميكية للمنتجات',
     'description': '',
-    'author': 'Kindi',
-    'website': 'https://kindi.sa',
+    'author': 'AlKindy — مؤسسة مغامرة السفر للسياحة',
+    'website': 'https://alkindy.tech',
     'license': 'LGPL-3',
     'depends': ['product', 'website_sale'],
     'external_dependencies': {
